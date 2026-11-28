@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 4,
+  "product": "BuildForge",
+  "channel": "closed-mp",
+  "origin": "https://lokkiodinson.github.io/buildforge-closed-mp/",
+  "version": "0.2.3.0",
+  "setupBytes": 111030866,
+  "setupSha256": "0eea1559af8caad168292d9fbda68b896af0edd957dcc8a41fc79dbae125bf50",
+  "installedExeSha256": "28d777479614017f219221a38598d3f0eded4fb0fa62b91d7761be1cdd25b25d",
+  "sourceVersion": "0.2.2.0",
+  "sourceInventorySha256": "32dda4d996359c63527bbfaf29240a021a033d85edae1b5fafcb616974d0fc8c",
+  "targetInventorySha256": "9620082e32d2fd41d4ec36785e6ea520e4ae914cf2d8ad7ee584651ae0d53430",
+  "sourceWorkerSha256": "100fb3250764dfa58c2cfe4e98a8c728c9aa095de55861940ebe8008aa9394d6",
+  "stockLocales": {
+    "en": {
+      "source": {
+        "uninstallerSha256": "8f44ba98c4b363193e09d7c0d8195ab03b2fec461af25258db3a13694291cccb",
+        "uninstallerBytes": 4453122,
+        "journalCodeSha256": "969d3ba9d1c51b6430cb55fe73c1110a952444a971635cae85371ac93eb2fee2"
+      },
+      "target": {
+        "uninstallerSha256": "edb119a22d4fed4651b1532f6f07b8bfea39e2a5f7ce5d4f048a9e949c15e610",
+        "uninstallerBytes": 4476674,
+        "journalCodeSha256": "5d3e2e1f018f63601b3e062c11dbac616fbccae6bd5d760e4c958c49ff96630a"
+      }
+    },
+    "ru": {
+      "source": {
+        "uninstallerSha256": "a866b0b746b5df2f579c725adeb74f5e5ba2dfbfe9b075c89c0d347c75f3fdaa",
+        "uninstallerBytes": 4454822,
+        "journalCodeSha256": "969d3ba9d1c51b6430cb55fe73c1110a952444a971635cae85371ac93eb2fee2"
+      },
+      "target": {
+        "uninstallerSha256": "d34265ee3a578e18df187d85bbe584ba89d34a422b1254cb54ae8c4aabd90f0e",
+        "uninstallerBytes": 4478374,
+        "journalCodeSha256": "5d3e2e1f018f63601b3e062c11dbac616fbccae6bd5d760e4c958c49ff96630a"
+      }
+    }
+  },
+  "sources": [
+    {
+      "kind": "gdrive",
+      "value": "1ElwSO3SvUqPUh4xoq658QWGn8nzZ3GI4",
+      "mirror": "primary"
+    },
+    {
+      "kind": "gdrive",
+      "value": "1MV3rvCVFfViJ790RDTEFe5rH-nAE9Ev7",
+      "mirror": "reserve"
+    },
+    {
+      "kind": "https",
+      "value": "https://www.dropbox.com/scl/fi/23ouisixwv0wfy7jf788v/BuildForge-0.2.3.0-I06F127-EPR-closed-mp-Setup-0eea1559.exe?rlkey=2wq99bti1fypygyjlt88s6caz&st=p0s9oih0&dl=1",
+      "mirror": "dropbox"
+    }
+  ]
+}
