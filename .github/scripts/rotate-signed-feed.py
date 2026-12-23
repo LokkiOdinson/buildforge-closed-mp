@@ -1,0 +1,112 @@
+"""Build and verify the temporary BuildForge signed Pages rotation."""
+from argparse import ArgumentParser
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+from pathlib import Path
+from subprocess import check_output
+from time import sleep
+from urllib.request import Request, urlopen
+import os
+
+ORIGIN = "https://lokkiodinson.github.io/buildforge-closed-mp/"
+START = datetime(2026, 12, 23, 15, 37, tzinfo=timezone.utc)
+END = START + timedelta(days=3)
+SLOT = timedelta(minutes=30)
+ORDER = ("WToBridge", "BridgeTo026", "C3To026")
+NAMES = ("app-release.json", "app-release.signature.json",
+         "source-inventory.txt", "target-inventory.txt")
+COMMITS = {
+    "WToBridge": "1fe59d91ae2098735daa495a3b95043165676b3d",
+    "BridgeTo026": "899501ab4b3b49f9cd36ca463628c2e0b166a0c2",
+    "C3To026": "309bb5759a19f9569af37cded396611b73ec72d9",
+}
+# SHA-256 and byte counts of the three already approved signed sets.
+PINS = {
+    "WToBridge": (
+        (2074, "b32fdf206468afb7792a66b72c50b3c8ebc0f5b2a7ae0851321a6424369e70fc"),
+        (249, "d0866a9c62e279b3fba566f4be0221bf7192806c448dcafe00f5dc366a51d49d"),
+        (40272, "a6dea8f0120d0bd151decd6daa0176daa6ba38d75fe85ab88131e8e84795f8e4"),
+        (40272, "2835d5d998cab920d1682d7a81522f130fb639847b6e0cc1ea369cc5b4e24843"),
+    ),
+    "BridgeTo026": (
+        (2317, "31cc79037bd09cac323cd1eec4122b6efa6b7d9896484432a6b08bae4167117b"),
+        (259, "d54b762cdbaeda4c5a8ea6a6ebba385662b3e85551908c6541e81a5615bf6d76"),
+        (40272, "2835d5d998cab920d1682d7a81522f130fb639847b6e0cc1ea369cc5b4e24843"),
+        (40272, "633512d70f41639daea63e6150a20a82202aa7a2bcdeb3e59ee14eb009dbd22a"),
+    ),
+    "C3To026": (
+        (2327, "414b1f34c7abf3f45ddca8f306b86cd90b04cb63751202d6d10478667ae3ab79"),
+        (244, "0bc0f09a1deaf953e21233ae395e67879c399229a7ed9ef3357361d8e5f1bf79"),
+        (40272, "8191a6fd1e2f35ee9ce0ee39d47a8e40a5460c319cab9ddaf2e922262b1d90d5"),
+        (40272, "633512d70f41639daea63e6150a20a82202aa7a2bcdeb3e59ee14eb009dbd22a"),
+    ),
+}
+
+
+def select_phase(now):
+    if now >= END:
+        return "C3To026", True
+    slot = max(0, (now - START) // SLOT)
+    return ORDER[slot % len(ORDER)], False
+
+
+def check(data, pin, name):
+    if (len(data), sha256(data).hexdigest()) != pin:
+        raise ValueError(f"Exact signed bytes mismatch: {name}")
+
+
+def git_file(commit, name):
+    return check_output(["git", "show", f"{commit}:{name}"])
+
+
+def build(destination, now):
+    phase, finished = select_phase(now)
+    signed = {}
+    for name, pin in zip(NAMES, PINS[phase], strict=True):
+        data = git_file(COMMITS[phase], name)
+        check(data, pin, name)
+        signed[name] = data
+    destination.mkdir(exist_ok=False, parents=True)
+    for name in ("index.html", "README.md"):
+        (destination / name).write_bytes(git_file("HEAD", name))
+    for name, data in signed.items():
+        (destination / name).write_bytes(data)
+    print(f"Phase {phase}, expires at {END.isoformat()}, finished={finished}")
+    if "GITHUB_OUTPUT" in os.environ:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write(f"phase={phase}\nfinished={str(finished).lower()}\n")
+
+
+def verify(phase):
+    for attempt in range(15):
+        try:
+            for name, pin in zip(NAMES, PINS[phase], strict=True):
+                url = ORIGIN + name
+                request = Request(url, headers={"Cache-Control": "no-cache",
+                                                "User-Agent": "BuildForge release verifier"})
+                with urlopen(request, timeout=15) as response:
+                    if response.status != 200 or response.url != url:
+                        raise ValueError(f"Unexpected public response: {name}")
+                    check(response.read(pin[0] + 1), pin, name)
+            print(f"PUBLIC_EXACT_GET_4_OF_4 {phase}")
+            return
+        except (OSError, ValueError) as error:
+            print(f"Readback attempt {attempt + 1}: {error}", flush=True)
+            if attempt == 14:
+                raise
+            sleep(10)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser()
+    sub = parser.add_subparsers(dest="command", required=True)
+    make = sub.add_parser("build")
+    make.add_argument("destination", type=Path)
+    make.add_argument("--at", type=datetime.fromisoformat)
+    read = sub.add_parser("verify")
+    read.add_argument("phase", choices=ORDER)
+    args = parser.parse_args()
+    if args.command == "build":
+        build(args.destination, args.at or datetime.now(timezone.utc))
+    else:
+        verify(args.phase)
