@@ -3,50 +3,55 @@
   "product": "BuildForge",
   "channel": "closed-mp",
   "origin": "https://lokkiodinson.github.io/buildforge-closed-mp/",
-  "sourceVersion": "0.2.4.0",
-  "version": "0.2.5.0",
-  "setupSha256": "48a0c1725657ff9a8850b19f3dabba86361d99fe9f68af2df62d1b0b827faa38",
-  "setupBytes": 111168613,
-  "installedExeSha256": "0809fe8a424097b0f5c5eb4417ec864a7cfa6e89a0b7a7eb22aaaf61138180a4",
-  "sourceInventorySha256": "a6dea8f0120d0bd151decd6daa0176daa6ba38d75fe85ab88131e8e84795f8e4",
-  "targetInventorySha256": "2835d5d998cab920d1682d7a81522f130fb639847b6e0cc1ea369cc5b4e24843",
-  "sourceWorkerSha256": "326c13147df19c8f39c4eda0a19db0ad780abb15e67b2b824a001a6d82b57807",
+  "sourceVersion": "0.2.5.0",
+  "version": "0.2.6.0",
+  "setupSha256": "79387d71ea1741d00714f407cdd501eebec9053272dae9f565173c7a72abc9eb",
+  "setupBytes": 135004469,
+  "installedExeSha256": "bd8126181ba5a03fe68ea230470f8aad4e423308b9139a982c2d41a85981fd2b",
+  "sourceInventorySha256": "8191a6fd1e2f35ee9ce0ee39d47a8e40a5460c319cab9ddaf2e922262b1d90d5",
+  "targetInventorySha256": "633512d70f41639daea63e6150a20a82202aa7a2bcdeb3e59ee14eb009dbd22a",
+  "sourceWorkerSha256": "474629104685f8f73d77efe330903831191f2d0b67889df39cccccb05a4309ea",
   "stockLocales": {
     "en": {
       "source": {
-        "uninstallerSha256": "5b50c391795aaa40c7d7a0cddc5270aaa74a3170697d3d01e6c21656c2143778",
-        "uninstallerBytes": 4453122,
-        "journalCodeSha256": "867fc90bb7feb899f4033074c91fa0cc5aebb317ae8bbd72d6b41e52c80a50c6"
-      },
-      "target": {
         "uninstallerSha256": "b74c8a158789d96cbfad66f09a8dac0a93aecc207e6bb846f3a749452087a1e2",
         "uninstallerBytes": 4476674,
-        "journalCodeSha256": "0ce615c018048631b98a5448a05beb98ceb9828d50be7a9f7ffab831478fc97e"
+        "journalCodeSha256": "752935a429ce665edaee011bf9e76e092613967c48dc2f6cbf3785b8fce695b5"
+      },
+      "target": {
+        "uninstallerSha256": "8930bb4616969a77589a9945eee22df4b42a84d799cb8dc395c2ba8ab3c762fb",
+        "uninstallerBytes": 4476674,
+        "journalCodeSha256": "6ee4c3913facafbbf09c061342960c8a2629163892ecf8628701627f04a5f5d0"
       }
     },
     "ru": {
       "source": {
-        "uninstallerSha256": "f8619ea7fe86ecae1b2dcaf70d7f90078f38d1a026152829b68e164f5780f153",
-        "uninstallerBytes": 4454822,
-        "journalCodeSha256": "867fc90bb7feb899f4033074c91fa0cc5aebb317ae8bbd72d6b41e52c80a50c6"
-      },
-      "target": {
         "uninstallerSha256": "e4a1728c07b269bd48d6393fda4d16acedcc5c35248d7b01653aa82ddedc5d22",
         "uninstallerBytes": 4478374,
-        "journalCodeSha256": "0ce615c018048631b98a5448a05beb98ceb9828d50be7a9f7ffab831478fc97e"
+        "journalCodeSha256": "752935a429ce665edaee011bf9e76e092613967c48dc2f6cbf3785b8fce695b5"
+      },
+      "target": {
+        "uninstallerSha256": "e91cb3b65682c298aea099954d3fc5dd5f1e8010d715298f40df5658fdc000e0",
+        "uninstallerBytes": 4478374,
+        "journalCodeSha256": "6ee4c3913facafbbf09c061342960c8a2629163892ecf8628701627f04a5f5d0"
       }
     }
   },
   "sources": [
     {
       "kind": "gdrive",
-      "value": "1kcBObfxUtObHzhQxhAEDdTUO7JdYAgJe",
+      "value": "1nH2BNF5WqmLXgIgllHPGgRxxz1jv_MLQ",
       "mirror": "primary"
     },
     {
       "kind": "gdrive",
-      "value": "1AdUQiQmHMr0GH0W44U_eJ96np8fWSKr6",
+      "value": "1bup4uHu73VK1rsy-VgnIlOAPpA6mMZ2Y",
       "mirror": "reserve"
+    },
+    {
+      "kind": "https",
+      "value": "https://www.dropbox.com/scl/fi/uvph91dv8u3mc3oczj2mn/TEST-ONLY-BuildForge-0.2.6.0-C3-Auto025-R3-PrimaryToken-Setup.exe?rlkey=5kddt279oi5w638f75ywvgvpd&st=p6epi854&dl=1",
+      "mirror": "dropbox"
     }
   ]
 }
