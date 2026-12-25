@@ -11,7 +11,7 @@ import os
 
 ORIGIN = "https://lokkiodinson.github.io/buildforge-closed-mp/"
 START = datetime(2026, 12, 23, 15, 37, tzinfo=timezone.utc)
-END = START + timedelta(days=3)
+END = START + timedelta(days=33)
 ORDER = ("WToBridge", "BridgeTo026", "C3To026")
 NAMES = ("app-release.json", "app-release.signature.json",
          "source-inventory.txt", "target-inventory.txt")
